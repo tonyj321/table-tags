@@ -1,0 +1,56 @@
+{
+  "name": "@tonyj321/table-tags",
+  "version": "0.1.0",
+  "description": "Reusable Lit-based table web components (table-component, table-column, table-group).",
+  "license": "MIT",
+  "author": "tonyj321",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tonyj321/table-tags.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tonyj321/table-tags/issues"
+  },
+  "homepage": "https://github.com/tonyj321/table-tags#readme",
+  "keywords": [
+    "lit",
+    "web-components",
+    "custom-elements",
+    "table",
+    "typescript"
+  ],
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "peerDependencies": {
+    "lit": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "lit": "^3.2.0",
+    "typescript": "^5.6.0"
+  },
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
