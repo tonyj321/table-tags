@@ -2,12 +2,14 @@ import { LitElement, css, html } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { classMap } from 'lit-html/directives/class-map.js';
 import { repeat } from 'lit-html/directives/repeat.js';
-import { TableColumn } from './table-column';
-import { TableGroup } from './table-group';
+import type { TableColumn } from './table-column.js';
+import type { TableGroup } from './table-group.js';
 
 @customElement('table-component')
 export class TableComponent extends LitElement {
   private columns: TableColumn[] = [];
+
+  private rowKeys = new Map<unknown, symbol[]>();
 
   private hasGroupedColumns = false;
 
@@ -66,8 +68,8 @@ export class TableComponent extends LitElement {
   @property()
   rowPredicate = (_row: any) => true;
 
-  @property()
-  uniqueIndex = (_row: any) => null;
+  @property({ attribute: false })
+  uniqueIndex: (row: any) => unknown = row => row;
 
   @property()
   rowClass = (_index: number, _row: any) => ({});
@@ -164,6 +166,17 @@ export class TableComponent extends LitElement {
 
   override render() {
     const filteredData = this.data.filter(row => this.rowPredicate(row));
+    const nextRowKeys = new Map<unknown, symbol[]>();
+    const keyedRows = filteredData.map(row => {
+      const identity = this.uniqueIndex(row) ?? row;
+      const occurrences = nextRowKeys.get(identity) ?? [];
+      // Give repeated values distinct DOM keys while reusing each occurrence across updates.
+      const key = this.rowKeys.get(identity)?.[occurrences.length] ?? Symbol();
+      occurrences.push(key);
+      nextRowKeys.set(identity, occurrences);
+      return { row, key };
+    });
+    this.rowKeys = nextRowKeys;
 
     const columnMeta = this.columns.map((column, index) => {
       const group = column.closest('table-group') as TableGroup | null;
@@ -270,7 +283,7 @@ export class TableComponent extends LitElement {
             ` : ''}
           </thead>
           <tbody>
-            ${repeat(filteredData, (row) => this.uniqueIndex(row), (row, index) => html`
+            ${repeat(keyedRows, ({ key }) => key, ({ row }, index) => html`
               <tr class=${classMap(this.rowClass(index, row))}>
                 ${repeat(visibleColumns, (item: { key: string }) => item.key, (item: { column: TableColumn }) => html`<td>${item.column.row(row)}</td>`)}
               </tr>

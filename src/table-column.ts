@@ -1,6 +1,6 @@
 import { LitElement } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { TableComponent } from './table-component';
+import type { TableComponent } from './table-component.js';
 
 @customElement('table-column')
 export class TableColumn extends LitElement {
