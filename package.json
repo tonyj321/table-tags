@@ -1,6 +1,6 @@
 {
   "name": "@tonyj321/table-tags",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reusable Lit-based table web components (table-component, table-column, table-group).",
   "license": "MIT",
   "author": "tonyj321",
